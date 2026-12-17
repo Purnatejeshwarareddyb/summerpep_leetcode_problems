@@ -1,7 +1,10 @@
 class Solution:
     def singleNumber(self, nums: list[int]) -> int:
-        res = 0
+        seen = set()
         for num in nums:
-            res ^= num
-        return res
+            if num in seen:
+                seen.remove(num)
+            else:
+                seen.add(num)
+        return seen.pop()
         
